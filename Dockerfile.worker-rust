@@ -6,7 +6,7 @@ COPY rust-worker/Cargo.toml rust-worker/Cargo.lock ./
 COPY rust-worker/src ./src
 RUN cargo build --release --locked
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk add --no-cache ca-certificates tzdata
 WORKDIR /app
 COPY --from=builder /build/rust-worker/target/release/flow-rulz-rust-worker ./worker-rust
